@@ -1,0 +1,20 @@
+{
+  "name": "birds-observer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node bin/birds-observer.mjs",
+    "dry-run": "LIVE=dry-run MAX_BLOCKS=5 node bin/birds-observer.mjs",
+    "dry-run-delegated": "node scripts/dry-run-delegated.mjs",
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "@metamask/smart-accounts-kit": "2.0.0",
+    "viem": "2.57.7"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "description": "Collects Birds (birds.app) observation pairs without duplicates, using a one-block-ahead forecast and block-targeted bundles.",
+  "license": "MIT"
+}

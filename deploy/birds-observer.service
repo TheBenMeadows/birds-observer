@@ -1,0 +1,27 @@
+# systemd user unit for an always-on Linux host.
+# Install:  cp deploy/birds-observer.service ~/.config/systemd/user/
+#           (edit ExecStart if `command -v node` is not /usr/bin/node; Node 22 or later)
+#           systemctl --user daemon-reload && systemctl --user enable --now birds-observer
+#           loginctl enable-linger "$USER"     # keep it running after logout
+# Logs:     journalctl --user -u birds-observer -f
+[Unit]
+Description=Birds observation collector
+StartLimitIntervalSec=600
+StartLimitBurst=5
+
+[Service]
+WorkingDirectory=%h/birds-observer
+EnvironmentFile=%h/birds-observer/deploy/birds-observer.env
+ExecStart=/usr/bin/node bin/birds-observer.mjs
+# A clean exit (full set, birds departed, permission expired, spend cap, MAX_OBSERVATIONS)
+# and a configuration error (exit 78) stay stopped; a crash restarts.
+Restart=on-failure
+RestartPreventExitStatus=78
+RestartSec=30
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ReadWritePaths=%h/birds-observer/state
+
+[Install]
+WantedBy=default.target
