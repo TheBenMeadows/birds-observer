@@ -1,5 +1,7 @@
 # birds-observer
 
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/TheBenMeadows/birds-observer/badge)](https://scorecard.dev/viewer/?uri=github.com/TheBenMeadows/birds-observer)
+
 Collects Birds observation pairs (Birds by [Jules](https://x.com/nicedayJules) and [Mungi](https://x.com/mungimungimungi), https://birds.app) without buying duplicates, using a one-block-ahead forecast of the sanctuary layout and bundles that relays only offer for one block. A long-running Node service for an always-on host. How the forecast works and why it saves money: https://thebenmeadows.com/blog/birds-planner/. The forecast and its check against the chain: https://github.com/TheBenMeadows/birds-forecast.
 
 Unaudited. The keys it uses are hot, and it spends real ETH when `LIVE` is set. Run the dry runs first and read what they plan.

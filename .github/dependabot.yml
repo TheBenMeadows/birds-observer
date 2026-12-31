@@ -1,0 +1,17 @@
+# Weekly update pull requests for the npm lockfile and for the pinned actions in
+# .github/workflows/. Dependabot waits 7 days after a release before it proposes it.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
